@@ -9,7 +9,7 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 
-const About = () => {
+const AboutMe = () => {
   const expertise = [
     {
       icon: <FaCode />,
@@ -215,4 +215,4 @@ const About = () => {
   );
 };
 
-export default About;
+export default AboutMe;

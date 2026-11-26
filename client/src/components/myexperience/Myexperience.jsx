@@ -8,7 +8,7 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 
-const Experience = () => {
+const Myexperience = () => {
   const experiences = [
     {
       type: "development",
@@ -312,4 +312,4 @@ const Experience = () => {
   );
 };
 
-export default Experience;
+export default Myexperience;

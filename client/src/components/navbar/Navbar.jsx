@@ -2,17 +2,17 @@ import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { FaBars, FaTimes, FaArrowRight, FaCode } from "react-icons/fa";
 
-const Navbar = ({ isHome }) => {
+const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Navigation sections
   const navItems = [
-    { name: "Home", id: "home" },
-    { name: "About", id: "about" },
-    { name: "Skills", id: "skills" },
-    { name: "Experience", id: "experience" },
-
-    { name: "Contact", id: "contact" },
+    { name: "Home", path: "/" },
+    { name: "Skills", path: "/my-skills" },
+    { name: "Experience", path: "/my-experience" },
+    // { name: "Contact", path: "/contact" },
+    { name: "Projects", path: "/projects" },
+    { name: "Interview Prep", path: "/interview-preparation" },
   ];
 
   // Smooth scroll to section
@@ -61,21 +61,18 @@ const Navbar = ({ isHome }) => {
             DESKTOP NAVIGATION
         ========================================== */}
         <nav className="hidden items-center gap-7 lg:flex">
-          {isHome &&
-            navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="group relative py-2 text-sm font-medium text-gray-600 transition duration-300 hover:text-rose-500"
-              >
-                {item.name}
+          {navItems.map((item) => (
+            <NavLink
+              key={item.id}
+              to={`${item.path}`}
+              className="group relative py-2 text-sm font-medium text-gray-600 transition duration-300 hover:text-rose-500"
+            >
+              {item.name}
 
-                {/* Hover Underline */}
-                <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r from-rose-500 to-pink-600 transition-all duration-300 group-hover:w-full" />
-              </button>
-            ))}
-
-          <NavLink to="/projects">Projects</NavLink>
+              {/* Hover Underline */}
+              <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r from-rose-500 to-pink-600 transition-all duration-300 group-hover:w-full" />
+            </NavLink>
+          ))}
         </nav>
 
         {/* =========================================

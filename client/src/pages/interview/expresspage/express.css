@@ -1,0 +1,296 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap");
+
+.express-page {
+  --express-primary: #f43f5e;
+  --express-secondary: #db2777;
+  --express-dark: #231525;
+  --express-text: #403442;
+  --express-muted: #817481;
+  --express-bg: #fff7f9;
+  --express-border: #f4dce4;
+  min-height: 100vh;
+  background: var(--express-bg);
+  color: var(--express-text);
+  font-family: "Inter", sans-serif;
+  line-height: 1.8;
+}
+
+.express-page * {
+  box-sizing: border-box;
+}
+
+.express-hero {
+  padding: 72px 20px 76px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(130deg, #881337 0%, #e11d48 52%, #db2777 100%);
+  position: relative;
+  overflow: hidden;
+}
+.express-hero::before,
+.express-hero::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #ffffff24;
+  border-radius: 50%;
+  width: 330px;
+  height: 330px;
+  pointer-events: none;
+}
+.express-hero::before {
+  top: -220px;
+  left: -90px;
+}
+.express-hero::after {
+  right: -130px;
+  bottom: -250px;
+  width: 430px;
+  height: 430px;
+}
+.express-tag {
+  display: inline-block;
+  padding: 7px 16px;
+  margin-bottom: 18px;
+  border: 1px solid #ffffff55;
+  border-radius: 30px;
+  background: #ffffff18;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+.express-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+.express-hero p {
+  margin: 0;
+  color: #ffe4eb;
+  font-size: 15px;
+}
+
+.express-container {
+  width: min(960px, calc(100% - 36px));
+  margin: 42px auto 60px;
+}
+.express-intro {
+  margin: 0 0 28px;
+  padding: 0 2px 12px;
+}
+.express-eyebrow {
+  color: var(--express-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.express-intro h2 {
+  margin: 5px 0 6px;
+  color: var(--express-dark);
+  font-size: clamp(22px, 3vw, 28px);
+}
+.express-intro p {
+  margin: 0;
+  color: var(--express-muted);
+}
+
+.express-section {
+  margin-bottom: 24px;
+  padding: 28px 30px;
+  background: #fff;
+  border: 1px solid var(--express-border);
+  border-radius: 18px;
+  box-shadow: 0 8px 26px #8813370a;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  scroll-margin-top: 100px;
+}
+.express-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 32px #88133712;
+}
+.express-section h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 0 0 19px;
+  color: var(--express-dark);
+  font-size: 20px;
+  line-height: 1.5;
+}
+.express-number {
+  display: inline-grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #fff;
+  border-radius: 11px;
+  background: linear-gradient(
+    135deg,
+    var(--express-primary),
+    var(--express-secondary)
+  );
+  font-size: 13px;
+  font-weight: 800;
+}
+.express-section p {
+  margin: 0 0 13px;
+}
+.express-section strong {
+  color: #be185d;
+}
+.express-section ul,
+.express-section ol {
+  margin: 10px 0 16px;
+  padding-left: 24px;
+}
+.express-section li {
+  margin: 0 0 6px;
+  padding-left: 2px;
+}
+.express-section li::marker {
+  color: var(--express-primary);
+}
+.express-section code:not(pre code) {
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: #be185d;
+  background: #fff0f4;
+  font-family: "Fira Code", monospace;
+  font-size: 0.9em;
+}
+.express-subtitle {
+  margin: 21px 0 8px;
+  color: var(--express-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.express-highlight,
+.express-note {
+  margin: 18px 0;
+  padding: 15px 18px;
+  border-radius: 10px;
+}
+.express-highlight {
+  border-left: 4px solid var(--express-primary);
+  background: #fff1f4;
+}
+.express-note {
+  border-left: 4px solid #10b981;
+  background: #ecfdf5;
+}
+.express-highlight p,
+.express-note p {
+  margin: 5px 0 0;
+}
+.express-code {
+  margin: 14px 0 18px;
+  padding: 19px 21px;
+  overflow-x: auto;
+  border: 1px solid #4a2638;
+  border-radius: 12px;
+  background: #241725;
+  color: #fce7f3;
+  font:
+    13px/1.85 "Fira Code",
+    monospace;
+  white-space: pre;
+  tab-size: 2;
+}
+.express-code code {
+  font: inherit;
+}
+.express-table-wrap {
+  width: 100%;
+  margin: 16px 0;
+  overflow-x: auto;
+  border: 1px solid var(--express-border);
+  border-radius: 10px;
+}
+.express-section table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 430px;
+  font-size: 13px;
+}
+.express-section th {
+  padding: 12px 14px;
+  text-align: left;
+  color: #9d174d;
+  background: #ffe8ef;
+  font-weight: 800;
+}
+.express-section td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--express-border);
+}
+.express-section tbody tr:hover td {
+  background: #fff8fa;
+}
+.express-revision {
+  margin-top: 34px;
+  padding: 35px 24px;
+  text-align: center;
+  color: #fff;
+  border-radius: 18px;
+  background: linear-gradient(130deg, #9f1239, #e11d48, #db2777);
+}
+.express-revision span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: #ffe4eb;
+}
+.express-revision h2 {
+  margin: 8px 0;
+  font-size: clamp(20px, 3vw, 27px);
+}
+.express-revision p {
+  margin: 0;
+  color: #ffe4eb;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .express-hero {
+    padding: 55px 18px 58px;
+  }
+  .express-tag {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .express-container {
+    width: min(100% - 24px, 960px);
+    margin-top: 28px;
+  }
+  .express-section {
+    padding: 20px 17px;
+    border-radius: 14px;
+  }
+  .express-section h2 {
+    gap: 10px;
+    font-size: 17px;
+  }
+  .express-number {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .express-code {
+    padding: 15px;
+    font-size: 11px;
+  }
+  .express-section table {
+    font-size: 12px;
+  }
+  .express-section th,
+  .express-section td {
+    padding: 9px 10px;
+  }
+}

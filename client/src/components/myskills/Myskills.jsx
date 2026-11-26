@@ -28,7 +28,7 @@ import {
   SiRender,
 } from "react-icons/si";
 
-const Skills = () => {
+const Myskills = () => {
   const skillCategories = [
     {
       title: "Frontend Development",
@@ -381,4 +381,4 @@ const Skills = () => {
   );
 };
 
-export default Skills;
+export default Myskills;
