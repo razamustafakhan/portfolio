@@ -13,6 +13,11 @@ import {
 import Navbar from "../../components/navbar/Navbar";
 import Footer from "../../components/footer/Footer";
 import "./interview.css";
+import Interviewcontainer from "../../components/interview-container/Interviewcontainer";
+import MainLayout from "../../layouts/MainLayout";
+import Interviewfooter from "../../components/interview-container/Interviewfooter";
+import Interviewcard from "../../components/interview-container/Interviewcard";
+import Interviewheader from "../../components/interview-container/Interviewheader";
 
 const subjects = [
   {
@@ -63,38 +68,13 @@ const subjects = [
 
 const InterView = () => {
   return (
-    <div className="interview-page">
-      <Navbar />
-
-      <main className="interview-container">
+    <MainLayout>
+      <Interviewcontainer>
         {/* Hero Section */}
-        <section className="interview-hero">
-          <div className="hero-content">
-            <span className="hero-badge">
-              <FaCode /> TECHNICAL LEARNING HUB
-            </span>
-
-            <h1>
-              Interview <span>Preparation</span>
-            </h1>
-
-            <p>
-              Learn, practice and master the technologies that matter. Explore
-              carefully organized interview questions and strengthen your
-              technical knowledge.
-            </p>
-
-            <a href="#subjects" className="hero-button">
-              Explore Subjects <FaArrowRight />
-            </a>
-          </div>
-
-          <div className="hero-decoration hero-circle-one"></div>
-          <div className="hero-decoration hero-circle-two"></div>
-        </section>
+        <Interviewheader />
 
         {/* Heading */}
-        <section className="subject-section" id="subjects">
+        <section className="subject-section">
           <div className="section-heading">
             <div>
               <span className="section-label">EXPLORE TECHNOLOGIES</span>
@@ -114,58 +94,19 @@ const InterView = () => {
           {/* Subject Cards */}
           <div className="subject-grid">
             {subjects.map((subject, index) => (
-              <Link
-                to={subject.path}
-                className={`subject-card ${subject.color}`}
+              <Interviewcard
+                subject={subject}
                 key={subject.name}
-              >
-                <div className="card-top">
-                  <div className="subject-icon">{subject.icon}</div>
-
-                  <span className="card-number">0{index + 1}</span>
-                </div>
-
-                <span className="subject-subtitle">{subject.subtitle}</span>
-
-                <h3>{subject.name}</h3>
-
-                <p className="subject-description">{subject.description}</p>
-
-                <div className="topic-list">
-                  {subject.topics.map((topic) => (
-                    <span key={topic}>{topic}</span>
-                  ))}
-                </div>
-
-                <div className="card-footer">
-                  <span>Explore {subject.name}</span>
-                  <FaArrowRight className="card-arrow" />
-                </div>
-              </Link>
+                index={index}
+              />
             ))}
           </div>
         </section>
 
         {/* Learning Banner */}
-        <section className="learning-banner">
-          <div className="learning-icon">
-            <FaLaptopCode />
-          </div>
-
-          <div className="learning-content">
-            <h3>Keep Learning. Keep Growing.</h3>
-            <p>
-              Consistency is the key to cracking technical interviews.
-              Understand concepts, practice examples and build confidence.
-            </p>
-          </div>
-
-          <div className="learning-decoration">✦</div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+        <Interviewfooter />
+      </Interviewcontainer>
+    </MainLayout>
   );
 };
 

@@ -1,7 +1,15 @@
 import React from "react";
+import Navbar from "../components/navbar/Navbar";
+import Footer from "../components/footer/Footer";
 
 const MainLayout = ({ children }) => {
-  return <div>{children}</div>;
+  return (
+    <>
+      <Navbar />
+      <div>{children}</div>
+      <Footer />
+    </>
+  );
 };
 
 export default MainLayout;

@@ -37,7 +37,7 @@ const Hero = () => {
             className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-rose-50 px-5 py-2 text-sm font-bold tracking-wide text-rose-600"
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-rose-500" />
-            JUNIOR MERN STACK DEVELOPER
+            MERN STACK DEVELOPER
           </motion.div>
 
           {/* Main Heading */}
@@ -55,9 +55,8 @@ const Hero = () => {
             <strong className="font-semibold text-gray-900">
               Mustafa Raza Khan
             </strong>
-            , a Junior MERN Stack Developer focused on building responsive,
-            scalable, and user-friendly web applications using modern JavaScript
-            technologies.
+            , MERN Stack Developer focused on building responsive, scalable, and
+            user-friendly web applications using modern JavaScript technologies.
           </p>
 
           {/* Technical Description */}
@@ -163,7 +162,7 @@ const Hero = () => {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
               <span className="relative inline-flex h-3 w-3 rounded-full bg-green-500" />
             </span>
-            Open to Junior MERN Stack Developer Opportunities
+            Open to MERN Stack Developer Opportunities
           </div>
         </motion.div>
 
@@ -191,14 +190,14 @@ const Hero = () => {
             <div className="relative overflow-hidden rounded-[1.8rem] border-4 border-white bg-white p-2 shadow-2xl">
               <img
                 src="/logo.jpg"
-                alt="Mustafa Raza Khan - Junior MERN Stack Developer"
+                alt="Mustafa Raza Khan -  MERN Stack Developer"
                 className="h-[420px] w-[320px] rounded-[1.4rem] object-cover object-center sm:h-[500px] sm:w-[370px]"
               />
 
               {/* Image Overlay */}
               <div className="absolute inset-x-2 bottom-2 rounded-b-[1.4rem] bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 pt-20">
                 <p className="text-sm font-semibold text-white">
-                  Junior MERN Stack Developer
+                  MERN Stack Developer
                 </p>
 
                 <p className="mt-1 text-xs text-white/70">
