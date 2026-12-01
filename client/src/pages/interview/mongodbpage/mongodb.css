@@ -1,9 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap");
-
-.mongodb-page {
-  min-height: 100vh;
+.interviewpre-page {
   background: #fffafa;
-  font-family: "Inter", sans-serif;
   color: #374151;
 }
 

@@ -10,6 +10,10 @@ import ExpressPage from "./pages/interview/expresspage/Expresspage";
 import Mongodbpage from "./pages/interview/mongodbpage/Mongodbpage";
 import ReactPage from "./pages/interview/reactpage/Reactpage";
 import JavaScriptPage from "./pages/interview/javascriptpage/Javascriptpage";
+import Nodejspage from "./pages/interview/nodejspage/Nodejspage";
+import Pythonpage from "./pages/interview/pythonpage/Pythonpage";
+import Reactnativepage from "./pages/interview/reactnativepage/Reactnativepage";
+import Sqlpage from "./pages/interview/sqlpage/Sqlpage";
 
 const App = () => {
   return (
@@ -28,6 +32,13 @@ const App = () => {
           element={<ExpressPage />}
         />
         <Route path="/interview-preparation/react" element={<ReactPage />} />
+        <Route path="/interview-preparation/nodejs" element={<Nodejspage />} />
+        <Route path="/interview-preparation/python" element={<Pythonpage />} />
+        <Route
+          path="/interview-preparation/react-native"
+          element={<Reactnativepage />}
+        />
+        <Route path="/interview-preparation/sql" element={<Sqlpage />} />
         <Route
           path="/interview-preparation/javascript"
           element={<JavaScriptPage />}

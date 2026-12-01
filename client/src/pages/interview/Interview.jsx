@@ -9,6 +9,8 @@ import {
   FaBookOpen,
   FaCode,
   FaLaptopCode,
+  FaPython,
+  FaMobileAlt,
 } from "react-icons/fa";
 import Navbar from "../../components/navbar/Navbar";
 import Footer from "../../components/footer/Footer";
@@ -63,6 +65,69 @@ const subjects = [
     topics: ["Queries", "Operators", "Aggregation", "Indexing"],
     questions: "Database Concepts",
     color: "mongodb",
+  },
+  {
+    name: "Node.js",
+    subtitle: "JavaScript Runtime",
+    path: "/interview-preparation/nodejs",
+    icon: <FaNodeJs />,
+    description:
+      "Master Node.js fundamentals, event loop, asynchronous programming, modules, streams, APIs and backend development.",
+    topics: ["Event Loop", "Modules", "Async/Await", "Streams"],
+    questions: "Runtime Concepts",
+    color: "nodejs",
+  },
+  {
+    name: "Python",
+    subtitle: "Programming Language",
+    path: "/interview-preparation/python",
+    icon: <FaPython />,
+    description:
+      "Master Python fundamentals, data types, functions, OOP, decorators, generators, exception handling and practical coding problems.",
+    topics: [
+      "Python Fundamentals",
+      "OOP",
+      "Advanced Python",
+      "Coding Problems",
+    ],
+    questions: "Python Interview Questions",
+    color: "python",
+  },
+  {
+    name: "SQL",
+    subtitle: "Database Management",
+    path: "/interview-preparation/sql",
+    icon: <FaDatabase />,
+    description:
+      "Master SQL fundamentals, database concepts, keys, constraints, joins, subqueries, normalization, indexes, transactions, window functions and practical database queries.",
+    topics: [
+      "SQL Fundamentals",
+      "Database Keys",
+      "Joins and Subqueries",
+      "Advanced SQL",
+      "Window Functions",
+      "Coding Problems",
+    ],
+    questions: "SQL Interview Questions",
+    color: "sql",
+  },
+  {
+    name: "React Native",
+    subtitle: "Mobile App Development",
+    path: "/interview-preparation/react-native",
+    icon: <FaMobileAlt />,
+    description:
+      "Master React Native fundamentals, components, props, state, hooks, navigation, API integration, FlatList, local storage, native device features and practical mobile app development.",
+    topics: [
+      "React Native Fundamentals",
+      "Components and Hooks",
+      "Navigation",
+      "API Integration",
+      "FlatList and Performance",
+      "Mobile Coding Problems",
+    ],
+    questions: "React Native Interview Questions",
+    color: "react-native",
   },
 ];
 
