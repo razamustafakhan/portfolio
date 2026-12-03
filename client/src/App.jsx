@@ -2,7 +2,6 @@ import React from "react";
 import { Routes, Route } from "react-router-dom";
 import Home from "./pages/home/Home";
 import Projects from "./pages/projects/Projects";
-import ProjectDetail from "./pages/projectdetail/ProjectDetail";
 import Skills from "./pages/skills/Skills";
 import InterView from "./pages/interview/Interview";
 import Experience from "./pages/experience/Experience";
@@ -14,6 +13,8 @@ import Nodejspage from "./pages/interview/nodejspage/Nodejspage";
 import Pythonpage from "./pages/interview/pythonpage/Pythonpage";
 import Reactnativepage from "./pages/interview/reactnativepage/Reactnativepage";
 import Sqlpage from "./pages/interview/sqlpage/Sqlpage";
+import Createproject from "./pages/admin/create-project/Createproject";
+import Projectdetails from "./pages/projects/Projectdetail";
 
 const App = () => {
   return (
@@ -44,9 +45,9 @@ const App = () => {
           element={<JavaScriptPage />}
         />
         <Route path="/projects" element={<Projects />} />
-        <Route path="/project-detail/:id" element={<ProjectDetail />} />
+        <Route path="/project-detail/:id" element={<Projectdetails />} />
 
-        {/* <Route path="/" element={<Resume/>} /> */}
+        <Route path="/create-project" element={<Createproject />} />
         {/* <Route path="/projects" element={<Projects />} /> */}
       </Routes>
     </>

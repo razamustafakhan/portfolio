@@ -24,10 +24,14 @@ import Navbar from "../../components/navbar/Navbar";
 import Footer from "../../components/footer/Footer";
 import { NavLink } from "react-router-dom";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
 const Projects = () => {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [selectedProject, setSelectedProject] = useState(null);
+  console.log(projects, "projects");
 
   // Technology icon mapping
   const technologyIcons = {
@@ -45,26 +49,75 @@ const Projects = () => {
     TypeScript: <SiTypescript />,
   };
 
+  // Convert the technologies string into an array
+  const getTechnologies = (technologies) => {
+    if (!technologies) return [];
+
+    if (Array.isArray(technologies)) {
+      return technologies
+        .map((technology) =>
+          typeof technology === "string"
+            ? technology.trim()
+            : technology?.name?.trim(),
+        )
+        .filter(Boolean);
+    }
+
+    return technologies
+      .split(",")
+      .map((technology) => technology.trim())
+      .filter(Boolean);
+  };
+
+  // Fetch projects from the backend
   useEffect(() => {
     const getProjects = async () => {
       try {
-        const response = await fetch("http://localhost:3000/api/project/");
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(`http://localhost:5000/api/projects/`);
+        console.log(response);
 
         if (!response.ok) {
-          throw new Error("Failed to fetch projects");
+          throw new Error("Failed to fetch projects. Please try again.");
         }
 
         const data = await response.json();
+        console.log(data);
 
-        setProjects(data?.data || []);
+        // Only display published projects on the public portfolio
+        // const publishedProjects = (data?.data || []).filter(
+        //   (project) => project.status === "Published",
+        // );
+
+        setProjects(data.data);
       } catch (error) {
         console.error("Project fetching error:", error);
+        setError(
+          error.message || "Something went wrong while loading projects.",
+        );
       } finally {
         setLoading(false);
       }
     };
 
     getProjects();
+  }, []);
+
+  // Close modal with Escape key
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setSelectedProject(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   return (
@@ -138,6 +191,23 @@ const Projects = () => {
                   </div>
                 ))}
               </div>
+            ) : error ? (
+              <div className="mt-20 rounded-3xl border border-red-200 bg-white p-12 text-center shadow-sm">
+                <FaCode className="mx-auto mb-5 text-4xl text-red-500" />
+
+                <h3 className="text-2xl font-bold text-gray-900">
+                  Unable to Load Projects
+                </h3>
+
+                <p className="mt-3 text-gray-500">{error}</p>
+
+                <button
+                  onClick={() => window.location.reload()}
+                  className="mt-6 rounded-xl bg-rose-500 px-6 py-3 font-semibold text-white transition hover:bg-rose-600"
+                >
+                  Try Again
+                </button>
+              </div>
             ) : projects.length === 0 ? (
               <div className="mt-20 rounded-3xl border border-gray-200 bg-white p-12 text-center shadow-sm">
                 <FaCode className="mx-auto mb-5 text-4xl text-rose-500" />
@@ -147,156 +217,153 @@ const Projects = () => {
                 </h3>
 
                 <p className="mt-3 text-gray-500">
-                  Projects will appear here once they are available.
+                  Published projects will appear here once they are available.
                 </p>
               </div>
             ) : (
               <div className="mt-20 grid gap-10 md:grid-cols-2">
-                {projects.map((project, index) => (
-                  <motion.article
-                    key={project._id || project.id || index}
-                    initial={{
-                      opacity: 0,
-                      y: 50,
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    viewport={{
-                      once: true,
-                      margin: "-100px",
-                    }}
-                    transition={{
-                      duration: 0.6,
-                      delay: index * 0.1,
-                    }}
-                    className="group overflow-hidden rounded-[28px] border border-gray-200/80 bg-white shadow-sm transition-all duration-500 hover:-translate-y-3 hover:border-rose-200 hover:shadow-[0_25px_70px_rgba(244,63,94,0.12)]"
-                  >
-                    {/* =========================================
-                        PROJECT IMAGE
-                    ========================================== */}
+                {projects.map((project, index) => {
+                  const technologies = getTechnologies(project.technologies);
 
-                    <div className="relative h-[300px] overflow-hidden bg-gray-100">
-                      {project.image ? (
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600">
-                          <FaCode className="text-7xl text-white/80" />
+                  return (
+                    <motion.article
+                      key={project._id || index}
+                      initial={{
+                        opacity: 0,
+                        y: 50,
+                      }}
+                      whileInView={{
+                        opacity: 1,
+                        y: 0,
+                      }}
+                      viewport={{
+                        once: true,
+                        margin: "-100px",
+                      }}
+                      transition={{
+                        duration: 0.6,
+                        delay: index * 0.1,
+                      }}
+                      className="group overflow-hidden rounded-[28px] border border-gray-200/80 bg-white shadow-sm transition-all duration-500 hover:-translate-y-3 hover:border-rose-200 hover:shadow-[0_25px_70px_rgba(244,63,94,0.12)]"
+                    >
+                      {/* =========================================
+                          PROJECT IMAGE / PLACEHOLDER
+                      ========================================== */}
+
+                      <div className="relative flex h-[300px] items-center justify-center overflow-hidden bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600">
+                        <FaCode className="text-7xl text-white/80 transition duration-700 group-hover:scale-110" />
+
+                        {/* Image Overlay */}
+
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+                        {/* Category */}
+
+                        <div className="absolute left-6 top-6">
+                          <span className="rounded-full border border-white/20 bg-white/90 px-4 py-2 text-xs font-bold uppercase tracking-wide text-rose-600 shadow-xl backdrop-blur-md">
+                            {project.category || "Web Application"}
+                          </span>
                         </div>
-                      )}
 
-                      {/* Image Overlay */}
+                        {/* Project Number */}
 
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                        <div className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/20 text-sm font-bold text-white backdrop-blur-md">
+                          {String(index + 1).padStart(2, "0")}
+                        </div>
 
-                      {/* Category */}
+                        {/* Bottom Content */}
 
-                      <div className="absolute left-6 top-6">
-                        <span className="rounded-full border border-white/20 bg-white/90 px-4 py-2 text-xs font-bold uppercase tracking-wide text-rose-600 shadow-xl backdrop-blur-md">
-                          {project.category || "Web Application"}
-                        </span>
+                        <div className="absolute bottom-6 left-6 right-6">
+                          <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                            {project.title}
+                          </h2>
+
+                          {project.subTitle && (
+                            <p className="mt-2 text-sm font-medium text-white/80">
+                              {project.subTitle}
+                            </p>
+                          )}
+                        </div>
                       </div>
 
-                      {/* Project Number */}
+                      {/* =========================================
+                          CARD BODY
+                      ========================================== */}
 
-                      <div className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/20 text-sm font-bold text-white backdrop-blur-md">
-                        {String(index + 1).padStart(2, "0")}
-                      </div>
+                      <div className="p-7">
+                        {/* Description */}
 
-                      {/* Bottom Content */}
-
-                      <div className="absolute bottom-6 left-6 right-6">
-                        <h2 className="text-2xl font-bold text-white sm:text-3xl">
-                          {project.title}
-                        </h2>
-
-                        <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/80">
-                          {project.shortDescription ||
+                        <p className="line-clamp-3 text-sm leading-7 text-gray-600">
+                          {project.description ||
                             "A modern web application built with powerful technologies."}
                         </p>
-                      </div>
-                    </div>
 
-                    {/* =========================================
-                        CARD BODY
-                    ========================================== */}
+                        {/* Technologies */}
 
-                    <div className="p-7">
-                      {/* Technologies */}
+                        {technologies.length > 0 && (
+                          <div className="mt-5 flex flex-wrap gap-2">
+                            {technologies
+                              .slice(0, 5)
+                              .map((techName, techIndex) => (
+                                <span
+                                  key={techIndex}
+                                  className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                                >
+                                  <span className="text-sm text-rose-500">
+                                    {technologyIcons[techName] || <FaCode />}
+                                  </span>
 
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies
-                          ?.slice(0, 5)
-                          .map((technology, techIndex) => {
-                            const techName =
-                              typeof technology === "string"
-                                ? technology
-                                : technology?.name;
-
-                            return (
-                              <span
-                                key={techIndex}
-                                className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
-                              >
-                                <span className="text-sm text-rose-500">
-                                  {technologyIcons[techName] || <FaCode />}
+                                  {techName}
                                 </span>
+                              ))}
+                          </div>
+                        )}
 
-                                {techName}
-                              </span>
-                            );
-                          })}
-                      </div>
+                        {/* Divider */}
 
-                      {/* Divider */}
+                        <div className="my-6 h-px bg-gray-100" />
 
-                      <div className="my-6 h-px bg-gray-100" />
+                        {/* Footer */}
 
-                      {/* Footer */}
+                        <div className="flex items-center justify-between gap-4">
+                          <NavLink
+                            to={`/project-detail/${project._id}`}
+                            className="group/button inline-flex items-center gap-2 text-sm font-bold text-gray-800 transition hover:text-rose-600"
+                          >
+                            View Case Study
+                            <FaArrowRight className="text-xs transition-transform duration-300 group-hover/button:translate-x-1" />
+                          </NavLink>
 
-                      <div className="flex items-center justify-between gap-4">
-                        <NavLink
-                          to={`/project-detail/${project._id}`}
-                          className="group/button inline-flex items-center gap-2 text-sm font-bold text-gray-800 transition hover:text-rose-600"
-                        >
-                          View Case Study
-                          <FaArrowRight className="text-xs transition-transform duration-300 group-hover/button:translate-x-1" />
-                        </NavLink>
+                          <div className="flex items-center gap-2">
+                            {project.githubUrl && (
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="View GitHub repository"
+                                className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-600 transition duration-300 hover:border-gray-900 hover:bg-gray-900 hover:text-white"
+                              >
+                                <FaGithub />
+                              </a>
+                            )}
 
-                        <div className="flex items-center gap-2">
-                          {project.github && (
-                            <a
-                              href={project.github}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label="View GitHub repository"
-                              className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-600 transition duration-300 hover:border-gray-900 hover:bg-gray-900 hover:text-white"
-                            >
-                              <FaGithub />
-                            </a>
-                          )}
-
-                          {project.live && (
-                            <a
-                              href={project.live}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label="View live project"
-                              className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500 text-white shadow-lg shadow-rose-200 transition duration-300 hover:scale-105 hover:bg-rose-600"
-                            >
-                              <FaExternalLinkAlt className="text-xs" />
-                            </a>
-                          )}
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="View live project"
+                                className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500 text-white shadow-lg shadow-rose-200 transition duration-300 hover:scale-105 hover:bg-rose-600"
+                              >
+                                <FaExternalLinkAlt className="text-xs" />
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </motion.article>
-                ))}
+                    </motion.article>
+                  );
+                })}
               </div>
             )}
 
@@ -380,95 +447,67 @@ const Projects = () => {
               transition={{
                 duration: 0.3,
               }}
-              onClick={(e) => e.stopPropagation()}
+              onClick={(event) => event.stopPropagation()}
               className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[30px] bg-white shadow-2xl"
             >
               {/* Close Button */}
 
               <button
+                type="button"
                 onClick={() => setSelectedProject(null)}
+                aria-label="Close project details"
                 className="absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition hover:bg-rose-500"
               >
                 <FaTimes />
               </button>
 
-              {/* Modal Image */}
+              {/* Modal Image Placeholder */}
 
-              <div className="relative h-64 overflow-hidden sm:h-80">
-                {selectedProject.image ? (
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center bg-gradient-to-br from-rose-500 to-pink-600">
-                    <FaCode className="text-7xl text-white/80" />
-                  </div>
-                )}
+              <div className="relative flex h-64 items-center justify-center overflow-hidden bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-600 sm:h-80">
+                <FaCode className="text-7xl text-white/80" />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
 
-                <div className="absolute bottom-7 left-7">
-                  <span className="text-sm font-semibold uppercase tracking-wider text-rose-300">
-                    {selectedProject.category}
+                <div className="absolute bottom-7 left-7 right-7">
+                  <span className="text-sm font-semibold uppercase tracking-wider text-rose-200">
+                    {selectedProject.category || "Web Application"}
                   </span>
 
                   <h2 className="mt-2 text-3xl font-black text-white sm:text-4xl">
                     {selectedProject.title}
                   </h2>
+
+                  {selectedProject.subTitle && (
+                    <p className="mt-2 text-sm font-medium text-white/80">
+                      {selectedProject.subTitle}
+                    </p>
+                  )}
                 </div>
               </div>
 
               {/* Modal Content */}
 
               <div className="p-7 sm:p-10">
-                <p className="text-base leading-8 text-gray-600">
+                <h3 className="text-lg font-bold text-gray-900">
+                  About This Project
+                </h3>
+
+                <p className="mt-3 text-base leading-8 text-gray-600">
                   {selectedProject.description ||
-                    selectedProject.shortDescription}
+                    "No project description is available."}
                 </p>
-
-                {/* Features */}
-
-                {selectedProject.features?.length > 0 && (
-                  <div className="mt-8">
-                    <h3 className="text-lg font-bold text-gray-900">
-                      Key Features
-                    </h3>
-
-                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                      {selectedProject.features.map((feature, index) => (
-                        <div
-                          key={index}
-                          className="flex items-start gap-3 rounded-xl bg-gray-50 p-3"
-                        >
-                          <FaCheckCircle className="mt-1 flex-shrink-0 text-rose-500" />
-
-                          <span className="text-sm leading-6 text-gray-600">
-                            {feature}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
 
                 {/* Technologies */}
 
-                {selectedProject.technologies?.length > 0 && (
+                {getTechnologies(selectedProject.technologies).length > 0 && (
                   <div className="mt-8">
                     <h3 className="text-lg font-bold text-gray-900">
-                      Technologies
+                      Technologies Used
                     </h3>
 
                     <div className="mt-4 flex flex-wrap gap-2">
-                      {selectedProject.technologies.map((technology, index) => {
-                        const techName =
-                          typeof technology === "string"
-                            ? technology
-                            : technology?.name;
-
-                        return (
+                      {getTechnologies(selectedProject.technologies).map(
+                        (techName, index) => (
                           <span
                             key={index}
                             className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600"
@@ -479,8 +518,8 @@ const Projects = () => {
 
                             {techName}
                           </span>
-                        );
-                      })}
+                        ),
+                      )}
                     </div>
                   </div>
                 )}
@@ -488,9 +527,9 @@ const Projects = () => {
                 {/* Modal Actions */}
 
                 <div className="mt-10 flex flex-wrap gap-3 border-t border-gray-100 pt-7">
-                  {selectedProject.github && (
+                  {selectedProject.githubUrl && (
                     <a
-                      href={selectedProject.github}
+                      href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-6 py-3 font-semibold text-white transition hover:bg-gray-800"
@@ -500,9 +539,9 @@ const Projects = () => {
                     </a>
                   )}
 
-                  {selectedProject.live && (
+                  {selectedProject.liveUrl && (
                     <a
-                      href={selectedProject.live}
+                      href={selectedProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-xl bg-rose-500 px-6 py-3 font-semibold text-white shadow-lg shadow-rose-200 transition hover:bg-rose-600"
